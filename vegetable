@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HarvestBasket | Farm-Fresh Daily Vegetables</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fraunces & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <!-- Tailwind Theme Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: '#1B4332',
+            leaf: '#2D6A4F',
+            mintbg: '#F7FBF8',
+            mintsoft: '#EBF5EE',
+            harvest: '#D97706',
+            harvestHover: '#B45309',
+          },
+          fontFamily: {
+            serif: ['"Fraunces"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            'garden': '0 10px 28px -6px rgba(27, 67, 50, 0.08)',
+            'garden-lg': '0 20px 40px -10px rgba(27, 67, 50, 0.16)',
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-mintbg text-forest font-sans antialiased selection:bg-harvest selection:text-white">
+  <!-- =========================================================
+       1. STICKY TOP HEADER
+  ========================================================== -->
+  <header class="sticky top-0 z-40 bg-mintbg/95 backdrop-blur-md border-b border-forest/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Logo -->
+        <a href="#top" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-10 h-10 rounded-2xl bg-forest text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+            <!-- Bespoke SVG Sprout & Basket Mark -->
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8m0 0c0-4-3.5-7-8-7 0 4.5 3.5 7 8 7zm0 0c0-4 3.5-7 8-7 0 4.5-3.5 7-8 7z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 21h14" class="text-amber-400" />
+            </svg>
+          </div>
+          <div>
+            <span class="font-serif text-xl sm:text-2xl font-bold tracking-tight text-forest block leading-none">
+              Harvest<span class="text-harvest">Basket</span>
+            </span>
+            <span class="text-[10px] uppercase tracking-[0.2em] text-leaf font-semibold">
+              Farm-to-Kitchen Produce
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-8" aria-label="Primary Navigation">
+          <a href="#fresh-produce" class="text-sm font-semibold text-forest/80 hover:text-forest transition-colors">
+            Fresh Produce
+          </a>
+          <a href="#daily-harvest" class="text-sm font-semibold text-forest/80 hover:text-forest transition-colors">
+            Daily Harvest
+          </a>
+          <button
+            id="nav-cart-link"
+            type="button"
+            class="text-sm font-semibold text-forest/80 hover:text-forest transition-colors cursor-pointer"
+          >
+            Cart
+          </button>
+        </nav>
+
+        <!-- Cart Button & Mobile Menu Toggle -->
+        <div class="flex items-center gap-2.5">
+          <button
+            id="open-cart-btn"
+            type="button"
+            aria-label="Open shopping cart"
+            class="inline-flex items-center gap-2.5 bg-forest hover:bg-leaf text-white px-4 py-2.5 rounded-full text-sm font-semibold transition-all shadow-sm hover:shadow active:scale-95"
+          >
+            <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+            </svg>
+            <span class="hidden sm:inline">Basket</span>
+            <span
+              id="cart-badge"
+              class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 text-xs font-bold bg-harvest text-white rounded-full transition-transform"
+            >
+              0
+            </span>
+          </button>
+
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-label="Toggle navigation menu"
+            class="md:hidden p-2.5 rounded-xl text-forest hover:bg-mintsoft transition-colors"
+          >
+            <svg id="icon-hamburger" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="icon-close-nav" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-mintbg border-t border-forest/10 px-4 pt-3 pb-5 space-y-1.5 shadow-lg">
+      <a href="#fresh-produce" class="mobile-link block px-4 py-2.5 rounded-xl text-base font-semibold text-forest hover:bg-mintsoft">
+        Fresh Produce
+      </a>
+      <a href="#daily-harvest" class="mobile-link block px-4 py-2.5 rounded-xl text-base font-semibold text-forest hover:bg-mintsoft">
+        Daily Harvest
+      </a>
+      <button
+        id="mobile-cart-link"
+        type="button"
+        class="mobile-link w-full text-left block px-4 py-2.5 rounded-xl text-base font-semibold text-forest hover:bg-mintsoft"
+      >
+        Cart
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- =========================================================
+         2. HERO SECTION
+    ========================================================== -->
+    <section class="relative overflow-hidden bg-gradient-to-br from-forest via-[#22523D] to-leaf text-white">
+      <!-- Ambient Garden Glows -->
+      <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-harvest/20 blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-28 -left-24 w-96 h-96 rounded-full bg-emerald-300/10 blur-3xl pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-22 lg:py-24 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+          <!-- Hero Left Copy -->
+          <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-amber-300/30 text-amber-300 text-xs font-semibold uppercase tracking-widest">
+              <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+              Picked Before Dawn • Delivered Crisp
+            </div>
+
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.12] tracking-tight">
+              Crisp, Farm-Fresh Vegetables Harvested <span class="text-amber-300 italic">Every Morning</span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-emerald-50/90 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+              Direct from local family farms to your kitchen counter. Nutrient-rich greens, earthy roots, tender gourds, and daily kitchen staples with zero cold-storage lag.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+              <a
+                href="#fresh-produce"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-harvest hover:bg-harvestHover text-white font-semibold px-7 py-3.5 rounded-full transition-all shadow-lg hover:shadow-xl hover:-translate-y-0.5"
+              >
+                <span>Shop Fresh Veggies</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </a>
+              <a
+                href="#daily-harvest"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/15 text-white border border-white/25 font-medium px-7 py-3.5 rounded-full transition-all"
+              >
+                <span>See Today’s Harvest</span>
+              </a>
+            </div>
+
+            <!-- Quick Garden Metrics -->
+            <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/15 max-w-lg mx-auto lg:mx-0">
+              <div>
+                <p class="font-serif text-xl sm:text-2xl font-bold text-amber-300">&lt; 6 Hrs</p>
+                <p class="text-xs text-emerald-100/80">Farm to Dispatch</p>
+              </div>
+              <div>
+                <p class="font-serif text-xl sm:text-2xl font-bold text-amber-300">28+ Farms</p>
+                <p class="text-xs text-emerald-100/80">Partner Growers</p>
+              </div>
+              <div>
+                <p class="font-serif text-xl sm:text-2xl font-bold text-amber-300">100%</p>
+                <p class="text-xs text-emerald-100/80">Seasonal &amp; Crisp</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Right Bespoke Harvest Basket Illustration -->
+          <div class="lg:col-span-5 flex justify-center">
+            <div class="w-full max-w-md rounded-3xl bg-white/10 border border-white/20 p-6 sm:p-7 backdrop-blur-sm shadow-2xl">
+              <div class="rounded-2xl bg-gradient-to-b from-[#EBF5EE] to-[#D8ECE0] p-5 border border-white/40">
+                <svg viewBox="0 0 340 240" class="w-full h-auto drop-shadow-md" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Soft Shadow -->
+                  <ellipse cx="170" cy="212" rx="135" ry="18" fill="#1B4332" opacity="0.16" />
+
+                  <!-- Leafy Greens Behind Basket -->
+                  <path d="M85 125 C55 85 80 35 120 50 C110 85 110 110 95 128 Z" fill="#2D6A4F" />
+                  <path d="M125 120 C115 65 155 25 182 48 C165 80 155 105 140 124 Z" fill="#40916C" />
+                  <path d="M175 122 C180 70 225 40 248 68 C220 92 200 108 185 125 Z" fill="#2D6A4F" />
+
+                  <!-- Orange Carrots Peeking Out -->
+                  <g transform="rotate(-18 115 95)">
+                    <path d="M108 55 L122 55 L115 118 Z" fill="#D97706" />
+                    <path d="M115 55 C110 42 104 40 102 45" fill="none" stroke="#2D6A4F" stroke-width="3" stroke-linecap="round" />
+                    <path d="M115 55 C118 40 125 38 127 44" fill="none" stroke="#40916C" stroke-width="3" stroke-linecap="round" />
+                  </g>
+
+                  <!-- Red Tomato -->
+                  <circle cx="222" cy="115" r="24" fill="#DC2626" />
+                  <ellipse cx="214" cy="107" rx="5" ry="8" transform="rotate(-25 214 107)" fill="#FCA5A5" opacity="0.55" />
+                  <path d="M222 91 L217 98 L222 96 L227 98 Z" fill="#1B4332" />
+
+                  <!-- Woven Harvest Basket -->
+                  <path d="M62 124 L278 124 L256 198 C253 206 246 210 238 210 L102 210 C94 210 87 206 84 198 Z" fill="#B45309" stroke="#92400E" stroke-width="2" />
+                  <!-- Basket Rim -->
+                  <rect x="54" y="116" width="232" height="14" rx="7" fill="#D97706" stroke="#92400E" stroke-width="2" />
+                  <!-- Weave Lines -->
+                  <line x1="74" y1="152" x2="266" y2="152" stroke="#F59E0B" stroke-width="2.5" opacity="0.6" />
+                  <line x1="82" y1="180" x2="258" y2="180" stroke="#F59E0B" stroke-width="2.5" opacity="0.6" />
+                  <line x1="120" y1="130" x2="128" y2="210" stroke="#78350F" stroke-width="2" opacity="0.45" />
+                  <line x1="170" y1="130" x2="170" y2="210" stroke="#78350F" stroke-width="2" opacity="0.45" />
+                  <line x1="220" y1="130" x2="212" y2="210" stroke="#78350F" stroke-width="2" opacity="0.45" />
+                </svg>
+              </div>
+
+              <div class="mt-4 flex items-center justify-between gap-3">
+                <div>
+                  <span class="text-[11px] uppercase tracking-wider text-amber-300 font-semibold">Morning Crate Pick</span>
+                  <h2 class="font-serif text-lg font-bold text-white">Garden Greens &amp; Heirloom Roots</h2>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-harvest text-white text-xs font-bold shrink-0">
+                  Fresh Today
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. FILTERABLE VEGETABLE CATALOG (SEARCH, SORT & TABS)
+    ========================================================== -->
+    <section id="fresh-produce" class="py-18 sm:py-22 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div class="space-y-2 max-w-2xl">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-leaf">Today’s Market Stall</span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-forest">
+            Fresh Produce Catalog
+          </h2>
+          <p class="text-forest/75 text-sm sm:text-base">
+            Filter by garden category, search for a specific vegetable, or sort by price to build your daily basket.
+          </p>
+        </div>
+
+        <!-- Search & Sort Controls -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full md:w-auto">
+          <div class="relative flex-1 sm:w-60">
+            <input
+              id="veggie-search"
+              type="search"
+              placeholder="Search spinach, tomato, okra..."
+              aria-label="Search vegetables"
+              class="w-full pl-10 pr-4 py-2.5 rounded-full bg-white border border-forest/15 text-sm text-forest placeholder:text-forest/45 focus:outline-none focus:ring-2 focus:ring-leaf shadow-xs"
+            />
+            <svg class="w-4 h-4 text-forest/50 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+            </svg>
+          </div>
+
+          <select
+            id="veggie-sort"
+            aria-label="Sort vegetables"
+            class="px-4 py-2.5 rounded-full bg-white border border-forest/15 text-sm font-medium text-forest focus:outline-none focus:ring-2 focus:ring-leaf shadow-xs cursor-pointer"
+          >
+            <option value="featured">Sort: Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="name-asc">Name: A to Z</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div id="category-tabs" class="flex flex-wrap items-center gap-2.5 mb-10" role="tablist" aria-label="Vegetable categories">
+        <button
+          type="button"
+          data-category="All"
+          class="cat-tab px-4.5 py-2.5 rounded-full text-sm font-semibold transition-all bg-forest text-white shadow-sm"
+        >
+          All
+        </button>
+        <button
+          type="button"
+          data-category="Leafy Greens"
+          class="cat-tab px-4.5 py-2.5 rounded-full text-sm font-semibold transition-all bg-mintsoft text-forest hover:bg-emerald-200/70"
+        >
+          Leafy Greens
+        </button>
+        <button
+          type="button"
+          data-category="Root & Bulb"
+          class="cat-tab px-4.5 py-2.5 rounded-full text-sm font-semibold transition-all bg-mintsoft text-forest hover:bg-emerald-200/70"
+        >
+          Root &amp; Bulb
+        </button>
+        <button
+          type="button"
+          data-category="Exotic & Gourds"
+          class="cat-tab px-4.5 py-2.5 rounded-full text-sm font-semibold transition-all bg-mintsoft text-forest hover:bg-emerald-200/70"
+        >
+          Exotic &amp; Gourds
+        </button>
+        <button
+          type="button"
+          data-category="Pantry Staples"
+          class="cat-tab px-4.5 py-2.5 rounded-full text-sm font-semibold transition-all bg-mintsoft text-forest hover:bg-emerald-200/70"
+        >
+          Pantry Staples
+        </button>
+      </div>
+
+      <!-- Results Count & Clear Filter Helper -->
+      <div class="flex items-center justify-between text-xs sm:text-sm text-forest/70 mb-6">
+        <span id="results-counter">Showing 8 fresh items</span>
+        <button id="reset-filters-btn" type="button" class="hidden text-harvest font-semibold hover:underline">
+          Reset filters
+        </button>
+      </div>
+
+      <!-- Vegetable Cards Grid -->
+      <div id="veggie-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Rendered dynamically by JavaScript -->
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. 'DAILY FARM HIGHLIGHTS' SECTION
+    ========================================================== -->
+    <section id="daily-harvest" class="py-18 sm:py-22 bg-mintsoft border-y border-forest/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto space-y-3 mb-14">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-leaf">Seasonal Promise</span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-forest">
+            Daily Farm Highlights
+          </h2>
+          <p class="text-forest/75 text-sm sm:text-base">
+            Why kitchens across town count on HarvestBasket for crisp texture, natural sweetness, and transparent farm origins.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+          <!-- Highlight 1 -->
+          <div class="bg-white rounded-3xl p-7 border border-forest/10 shadow-garden hover:shadow-garden-lg transition-all">
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-12 h-12 rounded-2xl bg-forest text-amber-300 flex items-center justify-center">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m8.66-13l-.87.5M4.21 16.5l-.87.5M20.66 16.5l-.87-.5M4.21 7.5l-.87-.5M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                </svg>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-amber-100 text-harvestHover text-xs font-bold">
+                5:30 AM Pick
+              </span>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-forest mb-2.5">Sunrise Field Harvest</h3>
+            <p class="text-sm text-forest/80 leading-relaxed">
+              Leafy greens, tender okra, and crisp gourds are cut in cool morning dew so vitamins stay locked in and leaves never wilt.
+            </p>
+          </div>
+
+          <!-- Highlight 2 -->
+          <div class="bg-white rounded-3xl p-7 border border-forest/10 shadow-garden hover:shadow-garden-lg transition-all">
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-12 h-12 rounded-2xl bg-forest text-amber-300 flex items-center justify-center">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                </svg>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-emerald-100 text-forest text-xs font-bold">
+                Traceable Soil
+              </span>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-forest mb-2.5">Direct Local Growers</h3>
+            <p class="text-sm text-forest/80 leading-relaxed">
+              Every crate lists its farm origin and harvest window—supporting nearby soil-first growers and cutting out multi-day middlemen.
+            </p>
+          </div>
+
+          <!-- Highlight 3 -->
+          <div class="bg-white rounded-3xl p-7 border border-forest/10 shadow-garden hover:shadow-garden-lg transition-all">
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-12 h-12 rounded-2xl bg-forest text-amber-300 flex items-center justify-center">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                </svg>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-amber-100 text-harvestHover text-xs font-bold">
+                Zero Plastic Excess
+              </span>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-forest mb-2.5">Breathable Crate Packing</h3>
+            <p class="text-sm text-forest/80 leading-relaxed">
+              Packed in ventilated, food-safe wraps that keep roots earthy-firm and greens hydrated until they reach your cutting board.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       FOOTER
+  ========================================================== -->
+  <footer class="bg-forest text-emerald-50/85">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="text-center md:text-left">
+          <p class="font-serif text-2xl font-bold text-white">
+            Harvest<span class="text-amber-300">Basket</span>
+          </p>
+          <p class="text-xs text-emerald-100/70 mt-1">
+            Daily farm-fresh vegetables harvested at dawn and delivered with care.
+          </p>
+        </div>
+        <div class="flex flex-wrap justify-center gap-6 text-sm font-medium">
+          <a href="#fresh-produce" class="hover:text-amber-300 transition-colors">Fresh Produce</a>
+          <a href="#daily-harvest" class="hover:text-amber-300 transition-colors">Daily Harvest</a>
+          <button id="footer-cart-link" type="button" class="hover:text-amber-300 transition-colors">Cart</button>
+        </div>
+      </div>
+      <div class="mt-8 pt-6 border-t border-white/10 text-center text-xs text-emerald-100/60">
+        &copy; <span id="year-span"></span> HarvestBasket Fresh Produce. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       5. SLIDE-OUT SHOPPING CART DRAWER
+  ========================================================== -->
+  <div id="cart-overlay" class="fixed inset-0 bg-forest/55 backdrop-blur-xs z-50 hidden opacity-0 transition-opacity duration-300"></div>
+
+  <aside
+    id="cart-drawer"
+    aria-label="Shopping Cart Drawer"
+    class="fixed top-0 right-0 h-full w-full max-w-md bg-mintbg text-forest z-50 shadow-2xl transform translate-x-full transition-transform duration-300 ease-out flex flex-col"
+  >
+    <!-- Drawer Header -->
+    <div class="px-6 py-5 bg-forest text-white flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <svg class="w-5 h-5 text-amber-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+        </svg>
+        <h2 class="font-serif text-xl font-bold">Your Harvest Basket</h2>
+      </div>
+      <button
+        id="close-cart-btn"
+        type="button"
+        aria-label="Close cart drawer"
+        class="p-2 rounded-full text-white/75 hover:text-white hover:bg-white/10 transition-colors"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Drawer Items Area -->
+    <div id="cart-body" class="flex-1 overflow-y-auto p-6 space-y-4">
+      <!-- Populated dynamically via JavaScript -->
+    </div>
+
+    <!-- Drawer Footer -->
+    <div id="cart-footer" class="p-6 bg-mintsoft border-t border-forest/10 space-y-4">
+      <div class="space-y-1.5">
+        <div class="flex items-center justify-between text-sm text-forest/75">
+          <span>Morning Delivery</span>
+          <span class="font-semibold text-leaf">FREE</span>
+        </div>
+        <div class="flex items-center justify-between text-lg font-bold text-forest pt-1">
+          <span>Subtotal</span>
+          <span id="cart-subtotal" class="font-serif text-2xl">₹0</span>
+        </div>
+      </div>
+
+      <button
+        id="checkout-btn"
+        type="button"
+        class="w-full py-3.5 px-6 rounded-full bg-harvest hover:bg-harvestHover text-white font-semibold text-sm tracking-wide transition-all shadow-md hover:shadow-lg active:scale-[0.99] disabled:opacity-40 disabled:cursor-not-allowed"
+      >
+        Confirm Harvest Order
+      </button>
+    </div>
+  </aside>
+
+  <!-- =========================================================
+       TOAST NOTIFICATION CONTAINER
+  ========================================================== -->
+  <div id="toast-root" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- =========================================================
+       JAVASCRIPT: CATALOG, FILTER/SEARCH/SORT, CART & TOASTS
+  ========================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('year-span').textContent = new Date().getFullYear();
+
+      // ---------------------------------------------------------
+      // 1. VEGETABLE CATALOG DATA
+      // ---------------------------------------------------------
+      const vegetables = [
+        {
+          id: 'palak-spinach',
+          name: 'Tender Baby Palak (Spinach)',
+          category: 'Leafy Greens',
+          unit: '250g bunch',
+          freshness: 'Picked 5:30 AM • Green Valley Farm',
+          price: 35,
+          featuredRank: 1,
+          art: 'spinach',
+        },
+        {
+          id: 'coriander-mint',
+          name: 'Aromatic Dhaniya & Pudina',
+          category: 'Leafy Greens',
+          unit: '200g bunch',
+          freshness: 'Dawn Cut • Sunlit Plot #4',
+          price: 25,
+          featuredRank: 5,
+          art: 'herbs',
+        },
+        {
+          id: 'nantes-carrots',
+          name: 'Sweet Crisp Carrots',
+          category: 'Root & Bulb',
+          unit: '500g pack',
+          freshness: 'Freshly Pulled • Red Loam Ridge',
+          price: 48,
+          featuredRank: 2,
+          art: 'carrot',
+        },
+        {
+          id: 'red-onions',
+          name: 'Firm Nashik Red Onions',
+          category: 'Root & Bulb',
+          unit: '1 kg bag',
+          freshness: 'Cured & Graded • Deccan Terrace',
+          price: 54,
+          featuredRank: 6,
+          art: 'onion',
+        },
+        {
+          id: 'bottle-gourd',
+          name: 'Tender Bottle Gourd (Lauki)',
+          category: 'Exotic & Gourds',
+          unit: '1 pc (~650g)',
+          freshness: 'Vine-Ripe • Trellis Grove',
+          price: 42,
+          featuredRank: 4,
+          art: 'gourd',
+        },
+        {
+          id: 'baby-broccoli',
+          name: 'Tenderstem Broccoli',
+          category: 'Exotic & Gourds',
+          unit: '250g bunch',
+          freshness: 'Cool-Mist Harvest • Highland Beds',
+          price: 95,
+          featuredRank: 7,
+          art: 'broccoli',
+        },
+        {
+          id: 'country-tomatoes',
+          name: 'Juicy Country Tomatoes',
+          category: 'Pantry Staples',
+          unit: '500g punnet',
+          freshness: 'Sun-Ripened • Orchard South',
+          price: 40,
+          featuredRank: 3,
+          art: 'tomato',
+        },
+        {
+          id: 'green-chillies-garlic',
+          name: 'Fiery Green Chillies & Garlic',
+          category: 'Pantry Staples',
+          unit: '250g combo',
+          freshness: 'Daily Kitchen Essential • Spice Patch',
+          price: 45,
+          featuredRank: 8,
+          art: 'chilli',
+        },
+      ];
+
+      // Bespoke SVG Illustrations for Each Vegetable
+      function renderVeggieArtwork(type) {
+        switch (type) {
+          case 'spinach':
+            return `
+              <svg viewBox="0 0 200 120" class="w-full h-28 mx-auto transition-transform duration-300 group-hover:scale-105" xmlns="http://www.w3.org/2000/svg">
+                <path d="M100 105 C72 88 56 58 76 30 C92 48 98 72 100 105 Z" fill="#2D6A4F"/>
+                <path d="M100 105 C128 88 144 58 124 30 C108 48 102 72 100 105 Z" fill="#40916C"/>
+                <path d="M100 102 C82 72 86 32 100 18 C114 32 118 72 100 102 Z" fill="#52B788"/>
+                <path d="M100 24 L100 104" stroke="#D8F3DC" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+              </svg>`;
+          case 'herbs':
+            return `
+              <svg viewBox="0 0 200 120" class="w-full h-28 mx-auto transition-transform duration-300 group-hover:scale-105" xmlns="http://www.w3.org/2000/svg">
+                <path d="M85 106 L96 42 M100 106 L100 32 M115 106 L104 45" stroke="#2D6A4F" stroke-width="3" stroke-linecap="round"/>
+                <ellipse cx="82" cy="54" rx="12" ry="7" transform="rotate(-25 82 54)" fill="#40916C"/>
+                <ellipse cx="118" cy="56" rx="12" ry="7" transform="rotate(25 118 56)" fill="#40916C"/>
+                <ellipse cx="100" cy="34" rx="14" ry="8" fill="#52B788"/>
+                <ellipse cx="88" cy="74" rx="10" ry="6" transform="rotate(-15 88 74)" fill="#2D6A4F"/>
+                <ellipse cx="112" cy="76" rx="10" ry="6" transform="rotate(15 112 76)" fill="#2D6A4F"/>
+              </svg>`;
+          case 'carrot':
+            return `
+              <svg viewBox="0 0 200 120" class="w-full h-28 mx-auto transition-transform duration-300 group-hover:scale-105" xmlns="http://www.w3.org/2000/svg">
+                <g transform="rotate(-22 102 68)">
+                  <path d="M88 46 L116 46 L102 108 Z" fill="#EA580C"/>
+                  <line x1="94" y1="62" x2="108" y2="62" stroke="#C2410C" stroke-width="2" opacity="0.6"/>
+                  <line x1="96" y1="78" x2="106" y2="78" stroke="#C2410C" stroke-width="2" opacity="0.6"/>
+                  <path d="M102 46 C96 28 86 24 82 30" fill="none" stroke="#2D6A4F" stroke-width="3.5" stroke-linecap="round"/>
+                  <path d="M102 46 C102 26 104 20 108 22" fill="none" stroke="#40916C" stroke-width="3.5" stroke-linecap="round"/>
+                  <path d="M102 46 C110 30 120 28 124 34" fill="none" stroke="#2D6A4F" stroke-width="3.5" stroke-linecap="round"/>
+                </g>
+              </svg>`;
+          case 'onion':
+            return `
+              <svg viewBox="0 0 200 120" class="w-full h-28 mx-auto transition-transform duration-300 group-hover:scale-105" xmlns="http://www.w3.org/2000/svg">
+                <path d="M100 24 L94 40 C72 48 64 72 74 92 C82 104 118 104 126 92 C136 72 128 48 106 40 Z" fill="#9D174D"/>
+                <path d="M100 40 C86 52 84 78 93 98" fill="none" stroke="#F472B6" stroke-width="2" opacity="0.45"/>
+                <path d="M100 40 C114 52 116 78 107 98" fill="none" stroke="#F472B6" stroke-width="2" opacity="0.45"/>
+              </svg>`;
+          case 'gourd':
+            return `
+              <svg viewBox="0 0 200 120" class="w-full h-28 mx-auto transition-transform duration-300 group-hover:scale-105" xmlns="http://www.w3.org/2000/svg">
+                <path d="M42 74 C42 54 74 52 104 54 C136 56 164 46 168 68 C172 90 138 96 104 92 C72 88 42 94 42 74 Z" fill="#52B788" stroke="#2D6A4F" stroke-width="2"/>
+                <path d="M54 72 Q104 66 154 70" fill="none" stroke="#D8F3DC" stroke-width="2" stroke-linecap="round" opacity="0.65"/>
+              </svg>`;
+          case 'broccoli':
+            return `
+              <svg viewBox="0 0 200 120" class="w-full h-28 mx-auto transition-transform duration-300 group-hover:scale-105" xmlns="http://www.w3.org/2000/svg">
+                <path d="M94 65 L88 104 L112 104 L106 65 Z" fill="#74C69D"/>
+                <circle cx="82" cy="56" r="16" fill="#2D6A4F"/>
+                <circle cx="118" cy="56" r="16" fill="#2D6A4F"/>
+                <circle cx="100" cy="42" r="20" fill="#1B4332"/>
+                <circle cx="100" cy="60" r="16" fill="#40916C"/>
+              </svg>`;
+          case 'tomato':
+            return `
+              <svg viewBox="0 0 200 120" class="w-full h-28 mx-auto transition-transform duration-300 group-hover:scale-105" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="100" cy="68" r="34" fill="#DC2626"/>
+                <ellipse cx="88" cy="56" rx="7" ry="11" transform="rotate(-25 88 56)" fill="#FCA5A5" opacity="0.5"/>
+                <path d="M100 34 L94 44 L100 41 L106 44 Z" fill="#1B4332"/>
+                <path d="M100 34 L86 38 M100 34 L114 38" stroke="#2D6A4F" stroke-width="2.5" stroke-linecap="round"/>
+              </svg>`;
+          default:
+            return `
+              <svg viewBox="0 0 200 120" class="w-full h-28 mx-auto transition-transform duration-300 group-hover:scale-105" xmlns="http://www.w3.org/2000/svg">
+                <path d="M44 74 C72 68 118 54 156 42" fill="none" stroke="#16A34A" stroke-width="10" stroke-linecap="round"/>
+                <path d="M156 42 L166 36" stroke="#2D6A4F" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M52 94 C52 76 74 68 82 76 C90 68 112 76 112 94 C112 102 52 102 52 94 Z" fill="#F3E8FF" stroke="#D8B4FE" stroke-width="1.5"/>
+              </svg>`;
+        }
+      }
+
+      // ---------------------------------------------------------
+      // 2. STATE & DOM REFERENCES
+      // ---------------------------------------------------------
+      let selectedCategory = 'All';
+      let searchQuery = '';
+      let sortBy = 'featured';
+      let cart = []; // { id, name, unit, price, qty }
+
+      const veggieGrid = document.getElementById('veggie-grid');
+      const resultsCounter = document.getElementById('results-counter');
+      const resetFiltersBtn = document.getElementById('reset-filters-btn');
+      const searchInput = document.getElementById('veggie-search');
+      const sortSelect = document.getElementById('veggie-sort');
+      const categoryTabs = document.querySelectorAll('.cat-tab');
+
+      // ---------------------------------------------------------
+      // 3. FILTER, SEARCH, SORT & RENDER CATALOG
+      // ---------------------------------------------------------
+      function getFilteredVegetables() {
+        const q = searchQuery.trim().toLowerCase();
+
+        const list = vegetables.filter((item) => {
+          const matchesCat = selectedCategory === 'All' || item.category === selectedCategory;
+          const matchesSearch =
+            !q ||
+            item.name.toLowerCase().includes(q) ||
+            item.category.toLowerCase().includes(q) ||
+            item.freshness.toLowerCase().includes(q);
+          return matchesCat && matchesSearch;
+        });
+
+        const sorted = [...list];
+        if (sortBy === 'price-asc') {
+          sorted.sort((a, b) => a.price - b.price);
+        } else if (sortBy === 'price-desc') {
+          sorted.sort((a, b) => b.price - a.price);
+        } else if (sortBy === 'name-asc') {
+          sorted.sort((a, b) => a.name.localeCompare(b.name));
+        } else {
+          sorted.sort((a, b) => a.featuredRank - b.featuredRank);
+        }
+
+        return sorted;
+      }
+
+      function renderCatalog() {
+        const items = getFilteredVegetables();
+        resultsCounter.textContent = `Showing ${items.length} fresh ${items.length === 1 ? 'item' : 'items'}`;
+
+        const hasActiveFilter = selectedCategory !== 'All' || searchQuery.trim() !== '' || sortBy !== 'featured';
+        resetFiltersBtn.classList.toggle('hidden', !hasActiveFilter);
+
+        if (items.length === 0) {
+          veggieGrid.innerHTML = `
+            <div class="col-span-full bg-white rounded-3xl border border-forest/10 p-10 text-center space-y-3">
+              <p class="font-serif text-xl font-bold text-forest">No matching vegetables found</p>
+              <p class="text-sm text-forest/70">Try clearing your search or switching to another garden category.</p>
+              <button
+                type="button"
+                id="empty-reset-btn"
+                class="mt-2 inline-flex items-center px-5 py-2.5 rounded-full bg-forest text-white text-xs font-semibold hover:bg-leaf transition-colors"
+              >
+                Show All Vegetables
+              </button>
+            </div>
+          `;
+          const emptyReset = document.getElementById('empty-reset-btn');
+          if (emptyReset) emptyReset.addEventListener('click', resetAllFilters);
+          return;
+        }
+
+        veggieGrid.innerHTML = items
+          .map(
+            (veg) => `
+            <article class="group bg-white rounded-3xl border border-forest/10 overflow-hidden shadow-garden hover:shadow-garden-lg transition-all duration-300 flex flex-col justify-between hover:-translate-y-1">
+              <div>
+                <!-- Visual Header -->
+                <div class="bg-gradient-to-br from-mintsoft to-[#DCF0E3] p-5">
+                  <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="px-2.5 py-1 rounded-full bg-forest/90 text-amber-300 text-[11px] font-semibold">
+                      ${veg.category}
+                    </span>
+                    <span class="text-[11px] font-semibold text-forest/75">
+                      ${veg.unit}
+                    </span>
+                  </div>
+                  ${renderVeggieArtwork(veg.art)}
+                </div>
+
+                <!-- Vegetable Info -->
+                <div class="p-5 pb-3 space-y-2">
+                  <h3 class="font-serif text-lg font-bold text-forest leading-snug">
+                    ${veg.name}
+                  </h3>
+                  <p class="text-xs text-leaf font-medium flex items-center gap-1.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-leaf shrink-0"></span>
+                    <span>${veg.freshness}</span>
+                  </p>
+                </div>
+              </div>
+
+              <!-- Price & Add to Cart -->
+              <div class="px-5 pb-5 pt-3 border-t border-forest/5 flex items-center justify-between gap-3">
+                <div>
+                  <span class="font-serif text-xl font-bold text-forest">₹${veg.price}</span>
+                  <span class="text-xs text-forest/60"> / ${veg.unit}</span>
+                </div>
+                <button
+                  type="button"
+                  data-veggie-id="${veg.id}"
+                  class="add-veggie-btn inline-flex items-center gap-1.5 bg-forest hover:bg-leaf text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-full transition-all active:scale-95 shadow-xs"
+                >
+                  <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                  </svg>
+                  <span>Add to Cart</span>
+                </button>
+              </div>
+            </article>
+          `
+          )
+          .join('');
+
+        document.querySelectorAll('.add-veggie-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-veggie-id');
+            const found = vegetables.find((v) => v.id === id);
+            if (found) {
+              addItemToCart(found);
+            }
+          });
+        });
+      }
+
+      function resetAllFilters() {
+        selectedCategory = 'All';
+        searchQuery = '';
+        sortBy = 'featured';
+        searchInput.value = '';
+        sortSelect.value = 'featured';
+
+        categoryTabs.forEach((tab) => {
+          const isAll = tab.getAttribute('data-category') === 'All';
+          tab.classList.toggle('bg-forest', isAll);
+          tab.classList.toggle('text-white', isAll);
+          tab.classList.toggle('shadow-sm', isAll);
+          tab.classList.toggle('bg-mintsoft', !isAll);
+          tab.classList.toggle('text-forest', !isAll);
+        });
+
+        renderCatalog();
+      }
+
+      categoryTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          selectedCategory = tab.getAttribute('data-category');
+          categoryTabs.forEach((t) => {
+            t.classList.remove('bg-forest', 'text-white', 'shadow-sm');
+            t.classList.add('bg-mintsoft', 'text-forest', 'hover:bg-emerald-200/70');
+          });
+          tab.classList.remove('bg-mintsoft', 'text-forest', 'hover:bg-emerald-200/70');
+          tab.classList.add('bg-forest', 'text-white', 'shadow-sm');
+          renderCatalog();
+        });
+      });
+
+      searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderCatalog();
+      });
+
+      sortSelect.addEventListener('change', (e) => {
+        sortBy = e.target.value;
+        renderCatalog();
+      });
+
+      resetFiltersBtn.addEventListener('click', resetAllFilters);
+
+      // ---------------------------------------------------------
+      // 4. SLIDE-OUT SHOPPING CART DRAWER & TOAST SYSTEM
+      // ---------------------------------------------------------
+      const cartDrawer = document.getElementById('cart-drawer');
+      const cartOverlay = document.getElementById('cart-overlay');
+      const openCartBtn = document.getElementById('open-cart-btn');
+      const closeCartBtn = document.getElementById('close-cart-btn');
+      const navCartLink = document.getElementById('nav-cart-link');
+      const mobileCartLink = document.getElementById('mobile-cart-link');
+      const footerCartLink = document.getElementById('footer-cart-link');
+      const cartBadge = document.getElementById('cart-badge');
+      const cartBody = document.getElementById('cart-body');
+      const cartFooter = document.getElementById('cart-footer');
+      const cartSubtotal = document.getElementById('cart-subtotal');
+      const checkoutBtn = document.getElementById('checkout-btn');
+
+      function openDrawer() {
+        cartOverlay.classList.remove('hidden');
+        requestAnimationFrame(() => {
+          cartOverlay.classList.remove('opacity-0');
+          cartDrawer.classList.remove('translate-x-full');
+        });
+      }
+
+      function closeDrawer() {
+        cartOverlay.classList.add('opacity-0');
+        cartDrawer.classList.add('translate-x-full');
+        setTimeout(() => {
+          cartOverlay.classList.add('hidden');
+        }, 300);
+      }
+
+      [openCartBtn, navCartLink, mobileCartLink, footerCartLink].forEach((el) => {
+        if (el) el.addEventListener('click', openDrawer);
+      });
+      closeCartBtn.addEventListener('click', closeDrawer);
+      cartOverlay.addEventListener('click', closeDrawer);
+
+      function addItemToCart(veg) {
+        const existing = cart.find((item) => item.id === veg.id);
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          cart.push({
+            id: veg.id,
+            name: veg.name,
+            unit: veg.unit,
+            price: veg.price,
+            qty: 1,
+          });
+        }
+        renderCart();
+        showToast(`${veg.name} added to your HarvestBasket`);
+      }
+
+      function changeQty(id, delta) {
+        const idx = cart.findIndex((i) => i.id === id);
+        if (idx === -1) return;
+        cart[idx].qty += delta;
+        if (cart[idx].qty <= 0) {
+          cart.splice(idx, 1);
+        }
+        renderCart();
+      }
+
+      function removeCartItem(id) {
+        cart = cart.filter((i) => i.id !== id);
+        renderCart();
+      }
+
+      function renderCart() {
+        const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+        const totalAmt = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+        cartBadge.textContent = totalQty;
+        cartSubtotal.textContent = `₹${totalAmt.toLocaleString('en-IN')}`;
+        cartFooter.classList.remove('hidden');
+
+        if (cart.length === 0) {
+          checkoutBtn.disabled = true;
+          cartBody.innerHTML = `
+            <div class="h-full flex flex-col items-center justify-center text-center py-12 px-4 space-y-4">
+              <div class="w-16 h-16 rounded-full bg-mintsoft text-leaf flex items-center justify-center">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-serif text-xl font-bold text-forest">Your basket is empty</h3>
+                <p class="text-sm text-forest/70 mt-1">
+                  Add morning-picked greens, roots, or daily staples to start your order.
+                </p>
+              </div>
+              <button
+                type="button"
+                id="drawer-shop-btn"
+                class="px-5 py-2.5 rounded-full bg-forest text-white text-xs font-semibold hover:bg-leaf transition-colors"
+              >
+                Browse Fresh Veggies
+              </button>
+            </div>
+          `;
+          const shopBtn = document.getElementById('drawer-shop-btn');
+          if (shopBtn) {
+            shopBtn.addEventListener('click', () => {
+              closeDrawer();
+              document.getElementById('fresh-produce').scrollIntoView({ behavior: 'smooth' });
+            });
+          }
+          return;
+        }
+
+        checkoutBtn.disabled = false;
+        cartBody.innerHTML = cart
+          .map(
+            (item) => `
+            <div class="p-4 rounded-2xl bg-white border border-forest/10 shadow-xs flex items-start justify-between gap-3">
+              <div class="space-y-1">
+                <h4 class="font-serif font-bold text-forest text-base leading-snug">${item.name}</h4>
+                <p class="text-xs text-forest/65">${item.unit} • ₹${item.price} each</p>
+                <p class="text-sm font-bold text-leaf pt-1">₹${(item.price * item.qty).toLocaleString('en-IN')}</p>
+              </div>
+
+              <div class="flex flex-col items-end gap-2 shrink-0">
+                <button
+                  type="button"
+                  data-remove="${item.id}"
+                  class="remove-item-btn text-xs text-forest/50 hover:text-red-600 font-medium transition-colors"
+                >
+                  Remove
+                </button>
+                <div class="inline-flex items-center rounded-full bg-mintsoft border border-forest/15 p-0.5">
+                  <button
+                    type="button"
+                    data-dec="${item.id}"
+                    aria-label="Decrease quantity"
+                    class="dec-qty-btn w-7 h-7 rounded-full flex items-center justify-center text-forest hover:bg-white font-bold text-sm transition-colors"
+                  >
+                    −
+                  </button>
+                  <span class="px-2.5 text-xs font-bold text-forest">${item.qty}</span>
+                  <button
+                    type="button"
+                    data-inc="${item.id}"
+                    aria-label="Increase quantity"
+                    class="inc-qty-btn w-7 h-7 rounded-full flex items-center justify-center text-forest hover:bg-white font-bold text-sm transition-colors"
+                  >
+                    +
+                  </button>
+                </div>
+              </div>
+            </div>
+          `
+          )
+          .join('');
+
+        document.querySelectorAll('.inc-qty-btn').forEach((btn) => {
+          btn.addEventListener('click', () => changeQty(btn.getAttribute('data-inc'), 1));
+        });
+        document.querySelectorAll('.dec-qty-btn').forEach((btn) => {
+          btn.addEventListener('click', () => changeQty(btn.getAttribute('data-dec'), -1));
+        });
+        document.querySelectorAll('.remove-item-btn').forEach((btn) => {
+          btn.addEventListener('click', () => removeCartItem(btn.getAttribute('data-remove')));
+        });
+      }
+
+      // Order Confirmation State inside Drawer
+      checkoutBtn.addEventListener('click', () => {
+        if (cart.length === 0) return;
+        const totalPaid = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+        const orderId = 'HB-' + Math.floor(10000 + Math.random() * 90000);
+
+        cart = [];
+        cartBadge.textContent = '0';
+        cartFooter.classList.add('hidden');
+
+        cartBody.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-10 px-4 space-y-5">
+            <div class="w-16 h-16 rounded-full bg-emerald-100 text-leaf flex items-center justify-center border border-leaf/20">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            </div>
+            <div class="space-y-2">
+              <span class="text-xs font-bold uppercase tracking-widest text-harvest">Order Placed • #${orderId}</span>
+              <h3 class="font-serif text-2xl font-bold text-forest">Fresh Produce Reserved!</h3>
+              <p class="text-sm text-forest/80 leading-relaxed">
+                Your harvest order of <strong>₹${totalPaid.toLocaleString('en-IN')}</strong> is being packed crisp and fresh for scheduled morning delivery.
+              </p>
+            </div>
+            <button
+              type="button"
+              id="done-order-btn"
+              class="px-6 py-3 rounded-full bg-forest hover:bg-leaf text-white text-sm font-semibold transition-all"
+            >
+              Back to Market
+            </button>
+          </div>
+        `;
+
+        document.getElementById('done-order-btn').addEventListener('click', () => {
+          renderCart();
+          closeDrawer();
+        });
+      });
+
+      function showToast(msg) {
+        const root = document.getElementById('toast-root');
+        const toast = document.createElement('div');
+        toast.className =
+          'flex items-center gap-2.5 bg-forest text-white border border-amber-300/40 px-4 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-medium transform translate-y-3 opacity-0 transition-all duration-300';
+        toast.innerHTML = `
+          <span class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>
+          <span>${msg}</span>
+        `;
+        root.appendChild(toast);
+
+        requestAnimationFrame(() => {
+          toast.classList.remove('translate-y-3', 'opacity-0');
+        });
+
+        setTimeout(() => {
+          toast.classList.add('translate-y-3', 'opacity-0');
+          setTimeout(() => toast.remove(), 300);
+        }, 2400);
+      }
+
+      // ---------------------------------------------------------
+      // 5. MOBILE NAVIGATION TOGGLE
+      // ---------------------------------------------------------
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconHamburger = document.getElementById('icon-hamburger');
+      const iconCloseNav = document.getElementById('icon-close-nav');
+
+      mobileMenuBtn.addEventListener('click', () => {
+        const hidden = mobileMenu.classList.toggle('hidden');
+        iconHamburger.classList.toggle('hidden', !hidden);
+        iconCloseNav.classList.toggle('hidden', hidden);
+      });
+
+      document.querySelectorAll('a.mobile-link').forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          iconHamburger.classList.remove('hidden');
+          iconCloseNav.classList.add('hidden');
+        });
+      });
+
+      // Initial Render
+      renderCatalog();
+      renderCart();
+    });
+  </script>
+</body>
+</html>
